@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA MONITORING SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contains project logo, navigation, system, mission buttons -->
+    <header class="topbar">
+        <!-- Project Header -->
+        <div>
+            <div class="brand">
+                <div class="brand-logo">N</div>
+            </div>
+        </div>
+        <div>
+            <h1>NETRA</h1>
+            <p>ROBOT MONITORING SYSTEM</p>
+        </div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#telemetry">Telemetry</a>
+            <a href="alerts">Alerts</a>
+        </nav>
+        <!--It displays the system status and live clock-->
+        <div class ="header-right">
+          <span class="online-dot"></span>
+          <span>System Status - Online</span>
+          <strong id="clock"></strong>
+          <strong id="clock">--:--:--</strong>
+        </div>
+        <div>
+            <!--open the mission dispatch-->
+            <button id="dispatch-open" type="button"> DISPATCH MISSION </button>
+        </div>
+    </header>       
+</body>
+</html>

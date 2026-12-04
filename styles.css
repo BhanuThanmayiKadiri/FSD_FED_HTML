@@ -1,0 +1,28 @@
+body{
+    background-color: rgb(166, 185, 204);
+    font-family: Arial;
+    text-align: center;
+}
+/*styling of paragraph*/
+
+h1{
+    color: rgb(208, 226, 101);
+    font-size: 50px;
+}
+p{
+    color: rgb(148, 86, 137);
+    font-size: 20px;
+}
+h2{
+    color: rgb(64, 155, 120);
+    font-size: 30px;
+}
+button{
+    background-color: rgb(190, 76, 141);
+    color: rgb(72, 120, 129);
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
