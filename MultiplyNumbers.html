@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication of Two Numbers</title>
+</head>
+<body>
+
+    <h2>Multiply Two Numbers</h2>
+
+    Enter First Number:
+    <input type="number" id="num1">
+    <br><br>
+
+    Enter Second Number:
+    <input type="number" id="num2">
+    <br><br>
+
+    <button onclick="multiply()">Multiply</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function multiply() {
+            var a = Number(document.getElementById("num1").value);
+            var b = Number(document.getElementById("num2").value);
+
+            var product = a * b;
+
+            document.getElementById("result").innerHTML =
+                "Result = " + product;
+        }
+    </script>
+
+</body>
+</html>
