@@ -1,0 +1,100 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  color: #1a202c;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #005fcc;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High-contrast keyboard focus indicator (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.error-summary:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.radio-group,
+.checkbox-group {
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hint {
+  color: #4a5568;
+  font-size: 0.875rem;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #b91c1c;
+  background-color: #fef2f2;
+}
+
+.error-summary {
+  border: 2px solid #b91c1c;
+  background-color: #fef2f2;
+  color: #7f1d1d;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+}
+
+.status-message {
+  border: 2px solid #15803d;
+  background-color: #f0fdf4;
+  color: #14532d;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}

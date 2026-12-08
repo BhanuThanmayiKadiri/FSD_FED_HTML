@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CityCare Hospital — Explore medical services, meet our doctors, and book a patient appointment online.">
+  <title>CityCare Hospital | Patient Appointment Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Site Header & Primary Navigation -->
+  <header id="top">
+    <a href="#top" aria-label="CityCare Hospital Home">CityCare Hospital</a>
+
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Page Content -->
+  <main id="main-content">
+    <!-- Hero / Introduction Section -->
+    <section aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Compassionate Care, Simplified Appointments</h1>
+      <p>
+        Access specialist care, browse our medical departments, and schedule your
+        hospital visit online with ease.
+      </p>
+      <a href="#appointment">Schedule an Appointment</a>
+    </section>
+
+    <!-- Hospital Services Section -->
+    <section id="services" aria-labelledby="services-heading">
+      <h2 id="services-heading">Hospital Services</h2>
+      <p>Comprehensive healthcare services delivered by experienced specialists.</p>
+
+      <article>
+        <h3>Emergency &amp; Trauma Care</h3>
+        <p>24/7 rapid response and critical care unit equipped for urgent medical needs.</p>
+      </article>
+
+      <article>
+        <h3>Cardiology</h3>
+        <p>Preventive heart care, ECG diagnostics, and interventional cardiology treatments.</p>
+      </article>
+
+      <article>
+        <h3>Pediatrics</h3>
+        <p>Dedicated healthcare, immunizations, and wellness checkups for infants and children.</p>
+      </article>
+
+      <article>
+        <h3>Diagnostic Laboratory</h3>
+        <p>Accurate pathology, blood work, MRI, and digital imaging with fast reporting.</p>
+      </article>
+    </section>
+
+    <!-- Doctor Information Section -->
+    <section id="doctors" aria-labelledby="doctors-heading">
+      <h2 id="doctors-heading">Our Doctors</h2>
+      <p>Meet our board-certified physicians across key specialties.</p>
+
+      <article>
+        <figure>
+          <img src="images/dr-ananya-rao.jpg" alt="Dr. Ananya Rao, Senior Cardiologist">
+          <figcaption>Dr. Ananya Rao — Cardiology</figcaption>
+        </figure>
+        <h3>Dr. Ananya Rao</h3>
+        <dl>
+          <dt>Specialty</dt>
+          <dd>Senior Cardiologist</dd>
+          <dt>Experience</dt>
+          <dd>14 years</dd>
+          <dt>Consultation Hours</dt>
+          <dd>Mon–Fri, <time datetime="09:00">9:00 AM</time> – <time datetime="14:00">2:00 PM</time></dd>
+        </dl>
+      </article>
+
+      <article>
+        <figure>
+          <img src="images/dr-vikram-mehta.jpg" alt="Dr. Vikram Mehta, Pediatric Specialist">
+          <figcaption>Dr. Vikram Mehta — Pediatrics</figcaption>
+        </figure>
+        <h3>Dr. Vikram Mehta</h3>
+        <dl>
+          <dt>Specialty</dt>
+          <dd>Pediatric Specialist</dd>
+          <dt>Experience</dt>
+          <dd>10 years</dd>
+          <dt>Consultation Hours</dt>
+          <dd>Mon–Sat, <time datetime="10:00">10:00 AM</time> – <time datetime="16:00">4:00 PM</time></dd>
+        </dl>
+      </article>
+    </section>
+
+    <!-- Accessible Patient Appointment Form Section -->
+    <section id="appointment" aria-labelledby="appointment-heading">
+      <h2 id="appointment-heading">Book a Patient Appointment</h2>
+      <p id="form-instructions">
+        Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+      </p>
+
+      <!-- Accessible Error Summary -->
+      <div
+        id="error-summary"
+        class="error-summary"
+        role="alert"
+        aria-labelledby="error-summary-title"
+        tabindex="-1"
+        hidden
+      >
+        <h3 id="error-summary-title">Please fix the following errors:</h3>
+        <ul id="error-summary-list"></ul>
+      </div>
+
+      <!-- Live Status Region for Successful Submission -->
+      <div id="form-status" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <form id="appointment-form" action="/submit-appointment" method="post" novalidate aria-describedby="form-instructions">
+        <fieldset>
+          <legend>Patient Information</legend>
+
+          <div class="form-group">
+            <label for="patient-name">
+              Full Name <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="patient-name"
+              name="patient_name"
+              autocomplete="name"
+              minlength="2"
+              required
+              aria-required="true"
+              aria-describedby="name-hint name-error"
+            >
+            <small id="name-hint" class="hint">Enter your first and last name.</small>
+            <span id="name-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-email">
+              Email Address <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="patient-email"
+              name="patient_email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-error"
+            >
+            <span id="email-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-phone">
+              Phone Number <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="patient-phone"
+              name="patient_phone"
+              autocomplete="tel"
+              inputmode="tel"
+              pattern="^\+?[0-9\s\-]{10,15}$"
+              required
+              aria-required="true"
+              aria-describedby="phone-hint phone-error"
+            >
+            <small id="phone-hint" class="hint">10 to 15 digits (e.g., +91 98765-43210).</small>
+            <span id="phone-error" class="error-text" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Appointment Details</legend>
+
+          <div class="form-group">
+            <label for="department">
+              Department <span aria-hidden="true">*</span>
+            </label>
+            <select
+              id="department"
+              name="department"
+              required
+              aria-required="true"
+              aria-describedby="department-error"
+            >
+              <option value="">-- Select a department --</option>
+              <option value="cardiology">Cardiology</option>
+              <option value="pediatrics">Pediatrics</option>
+              <option value="diagnostics">Diagnostic Laboratory</option>
+              <option value="general">General Medicine</option>
+            </select>
+            <span id="department-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <fieldset class="radio-group" aria-describedby="visit-type-error">
+            <legend>Visit Type <span aria-hidden="true">*</span></legend>
+            <div>
+              <input type="radio" id="visit-in-person" name="visit_type" value="in-person" required>
+              <label for="visit-in-person">In-Person Consultation</label>
+            </div>
+            <div>
+              <input type="radio" id="visit-telehealth" name="visit_type" value="telehealth">
+              <label for="visit-telehealth">Video Teleconsultation</label>
+            </div>
+            <span id="visit-type-error" class="error-text" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="appointment-date">
+              Preferred Date <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="date"
+              id="appointment-date"
+              name="appointment_date"
+              required
+              aria-required="true"
+              aria-describedby="date-hint date-error"
+            >
+            <small id="date-hint" class="hint">Choose today or an upcoming date.</small>
+            <span id="date-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="appointment-time">
+              Preferred Time <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="time"
+              id="appointment-time"
+              name="appointment_time"
+              min="09:00"
+              max="18:00"
+              required
+              aria-required="true"
+              aria-describedby="time-hint time-error"
+            >
+            <small id="time-hint" class="hint">Clinic hours: 09:00 AM to 06:00 PM.</small>
+            <span id="time-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Symptoms or Notes (Optional)</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              maxlength="500"
+              aria-describedby="notes-hint"
+            ></textarea>
+            <small id="notes-hint" class="hint">Maximum 500 characters.</small>
+          </div>
+        </fieldset>
+
+        <div class="form-group checkbox-group">
+          <input
+            type="checkbox"
+            id="consent"
+            name="consent"
+            required
+            aria-required="true"
+            aria-describedby="consent-error"
+          >
+          <label for="consent">
+            I confirm that the provided details are accurate and consent to appointment reminders. <span aria-hidden="true">*</span>
+          </label>
+          <span id="consent-error" class="error-text" aria-live="polite"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Request Appointment</button>
+          <button type="reset">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Supplementary Hospital Information -->
+    <aside aria-labelledby="hours-heading">
+      <h2 id="hours-heading">Emergency &amp; Visiting Hours</h2>
+      <p>Emergency Care: Open 24/7</p>
+      <p>General Visiting Hours: Daily, <time datetime="10:00">10:00 AM</time> – <time datetime="20:00">8:00 PM</time></p>
+    </aside>
+  </main>
+
+  <!-- Site Footer -->
+  <footer id="contact">
+    <h2>Contact CityCare Hospital</h2>
+    <address>
+      120 Health Avenue, Vijayawada, Andhra Pradesh<br>
+      Emergency Helpline: <a href="tel:+911800123456">+91 1800-123-456</a><br>
+      Email: <a href="mailto:care@citycarehospital.example">care@citycarehospital.example</a>
+    </address>
+    <p><small>&copy; 2026 CityCare Hospital. All rights reserved.</small></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
